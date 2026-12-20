@@ -17,63 +17,31 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/home.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/api/meals', async (req, res) => {
+  console.log('Attempting to get random meals from MealDB');
+  
+  const response = await fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood');
 
-  const { data, error } = await supabase.from('customer').select();
-
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to retrieve your data',
-    });
+  if (!response.ok) {
+    console.log(`Error: ${response.status}`);
+    res.statusCode = 500; 
+    res.json({ message: 'An error occurred when attempting to load meals' });
   } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
-    res.json(data);
-  }
-});
+    const data = await response.json();
+    console.log(`Received Data: ${JSON.stringify(data)}`);
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
-  console.log(`Request: ${JSON.stringify(req.body)}`);
-
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
+    const meals = data.meals.slice(0,10).map((meal) => {
+      return{
+        id: meal.idMeal, 
+        name: meal.strMeal, 
+        image: `${meal.strMealThumb}/medium`,
+      };
     });
-    return;
-  }
 
-  const { data, error } = await supabase
-    .from('customer')
-    .insert([
-      {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
-      },
-    ])
-    .select();
-
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to save your data',
-    });
-  } else {
-    console.log(`Saved Data: ${JSON.stringify(data)}`);
-    res.json(data);
+    res.json(meals);
   }
 });
 
