@@ -1,7 +1,7 @@
 async function loadMeals(){
     try{
         const response = await fetch('/api/meals')
-        const meals = await response.json();
+        const meals = (await response.json()).slice(0,10);
 
         const wrapper = document.getElementById('mealslides');
 

@@ -149,3 +149,79 @@ body {
   object-fit: cover;
   border-radius: 12px;
 }
+
+#weeklycalendar {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    table-layout: fixed;
+}
+
+#weeklycalendar th {
+    background-color: #fafbf8;
+    color: rgb(68, 110, 71);
+    border: 1px solid #cbd5c2;
+    padding: 14px 8px;
+    font-size: 16px;
+}
+
+#weeklycalendar td {
+    background-color: #fafbf8;
+    border: 1px solid #cbd5c2;
+    padding: 12px 8px;
+    vertical-align: top;
+    height: 120px;
+    width: 14%;
+    font-size: 16px;
+    text-align: left;
+}
+
+.meal-plan-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.meal-plan-container h1 {
+    color: rgb(68, 110, 71);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.meal-plan-container h2 {
+    color: rgb(68, 110, 71);
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.categoryselection,
+.form-group {
+    margin-bottom: 20px;
+}
+
+.mealformsection {
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.mealformsection label {
+    display: block;
+    color: rgb(68, 110, 71);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.mealformsection select {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px;
+    border: 1px solid #cbd5c2;
+    border-radius: 6px;
+    background-color: #fafbf8;
+    color: #333;
+    font-size: 14px;
+}
+
